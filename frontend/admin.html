@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="app-bg">
+
+  <div class="app-shell">
+    <aside class="d-none d-lg-flex app-sidebar p-3 flex-column">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div class="fw-bold">Futsal Center</div>
+        <span class="badge text-bg-primary">Admin</span>
+      </div>
+
+      <div class="nav nav-pills flex-column gap-1 app-nav">
+        <a class="nav-link active" href="#verifikasi-section">Verifikasi Pembayaran</a>
+        <a class="nav-link" href="#semua-booking-section">Semua Booking</a>
+        <a class="nav-link" href="#daftar-user-section">Daftar User</a>
+      </div>
+
+      <div class="mt-4">
+        <button class="btn btn-outline-primary w-100" onclick="adminLogout()">Logout Admin</button>
+      </div>
+    </aside>
+
+    <div class="app-content w-100">
+      <nav class="navbar app-topbar app-navbar">
+        <div class="container-fluid">
+          <button class="btn btn-outline-primary d-lg-none" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#adminSidebar" aria-controls="adminSidebar">
+            Menu
+          </button>
+          <div class="fw-semibold">Dashboard Admin</div>
+          <div class="d-none d-lg-inline-flex text-secondary small">Kelola verifikasi & booking</div>
+        </div>
+      </nav>
+
+      <main class="container py-4">
+        <div class="row g-4">
+          <div class="col-12" id="verifikasi-section" style="display:none;">
+            <div class="card shadow-soft border-0">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                  <h3 class="h5 mb-0">Verifikasi Pembayaran</h3>
+                  <span class="text-secondary small">Daftar booking yang menunggu verifikasi</span>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>Nama Pemesan</th>
+                        <th>Email</th>
+                        <th>Tanggal</th>
+                        <th>Jam</th>
+                        <th>Lapangan</th>
+                        <th>Bukti</th>
+                        <th class="text-end">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="verifikasi"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12" id="semua-booking-section" style="display:none;">
+            <div class="card shadow-soft border-0">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                  <h3 class="h5 mb-0">Semua Booking</h3>
+                  <span class="text-secondary small">Riwayat booking dan status</span>
+                </div>
+
+                <div class="row mb-3">
+                  <div class="col-md-4">
+                    <label class="form-label">Filter Tanggal</label>
+                    <input type="date" id="filterTanggal" class="form-control" placeholder="Pilih tanggal">
+                  </div>
+                  <div class="col-md-4 d-flex align-items-end">
+                    <button class="btn btn-secondary me-2" id="clearFilterBtn">Reset Filter</button>
+                    <span class="badge bg-primary" id="bookingCount"
+                      style="font-size: 1rem; padding: 0.5rem 1rem;">Total: 0</span>
+                  </div>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-striped align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>Nama Pemesan</th>
+                        <th>Email</th>
+                        <th>Tanggal</th>
+                        <th>Jam</th>
+                        <th>Lapangan</th>
+                        <th>Status</th>
+                        <th width="120">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="semuaBooking"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12" id="daftar-user-section" style="display:none;">
+            <div class="card shadow-soft border-0">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                  <h3 class="h5 mb-0">Daftar User Terdaftar</h3>
+                  <span class="text-secondary small">Nama, email, dan API key</span>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-striped align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>Nama</th>
+                        <th>Email</th>
+                        <th>API Key</th>
+                        <th width="180">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="daftarUser"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-start app-sidebar" tabindex="-1" id="adminSidebar"
+    aria-labelledby="adminSidebarLabel">
+    <div class="offcanvas-header">
+      <div class="fw-bold" id="adminSidebarLabel">Futsal Center</div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="nav nav-pills flex-column gap-1 app-nav">
+        <a class="nav-link active" href="#verifikasi-section" data-bs-dismiss="offcanvas">Verifikasi Pembayaran</a>
+        <a class="nav-link" href="#semua-booking-section" data-bs-dismiss="offcanvas">Semua Booking</a>
+        <a class="nav-link" href="#daftar-user-section" data-bs-dismiss="offcanvas">Daftar User</a>
+      </div>
+      <div class="mt-4">
+        <button class="btn btn-outline-primary w-100" onclick="adminLogout()">Logout Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="editUserModalLabel">Edit User</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editUserForm">
+            <input type="hidden" id="editUserId" />
+            <div class="mb-3">
+              <label class="form-label">Nama</label>
+              <input type="text" id="editName" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" id="editEmail" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">API Key</label>
+              <input type="text" id="editApiKey" class="form-control" required />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-primary" id="saveEditBtn">Simpan Perubahan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll('#verifikasi-section, #semua-booking-section, #daftar-user-section').forEach(s => s.style.display = 'none');
+      document.getElementById(sectionId).style.display = 'block';
+    }
+
+    document.querySelectorAll('.app-nav .nav-link').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = a.getAttribute('href').substring(1);
+        showSection(target);
+        document.querySelectorAll('.app-nav .nav-link').forEach((x) => x.classList.remove('active'));
+        a.classList.add('active');
+      });
+    });
+
+    // Cek login admin
+    const adminApiKey = localStorage.getItem('admin_api_key');
+    if (!adminApiKey) {
+      window.location.href = 'admin-login.html';
+    }
+
+    // Tampilkan verifikasi section saat pertama kali load
+    showSection('verifikasi-section');
+  </script>
+</body>
+
+</html>
